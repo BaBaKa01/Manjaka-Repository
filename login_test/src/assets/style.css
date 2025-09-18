@@ -1,0 +1,168 @@
+/* Minimalist Black & White Form Styles */
+/* Make the body full height and center content */
+body, html {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center; /* horizontal */
+  align-items: center;     /* vertical */
+  background-color: #f0f2f5; /* optional background */
+}
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 400px;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+}
+
+/* Form title */
+.form-container h2 {
+  text-align: center;
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  color: #1a1a1a;
+}
+
+/* Input field */
+.input-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  
+}
+
+.input-field label {
+  font-weight: 450;
+  font-size: 0.9rem;
+  color: #333;
+  letter-spacing: 0.3px;
+}
+
+.input-field input {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 1rem;
+  color: #1a1a1a;
+  outline: none;
+  background-color: #fcfcfc;
+  transition: all 0.2s ease;
+}
+
+.input-field input:focus {
+  border-color: #1a1a1a;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px #1a1a1a;
+}
+
+.input-error {
+  color: #d93025;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+/* Button */
+.button {
+  padding: 0.85rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 2px;
+  background-color: #1a1a1a;
+  color: white;
+  font-size: 1rem;
+  font-weight: 450;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.button:hover {
+  background-color: #000;
+  border-color: #000;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+/* Notification container wrapper */
+.notification-wrapper {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+/* Individual notification */
+.notification {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.5s, transform 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Types */
+.notification.success { background-color: #28a745; }
+.notification.error { background-color: #dc3545; }
+
+/* Show class */
+.notification.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Close button */
+.notification button.close-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+
+
+/* Loader */
+.loader {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #fff;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
